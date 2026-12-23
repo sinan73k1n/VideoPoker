@@ -96,3 +96,7 @@ google-services.json
 google-services.json.meta
 google-services-desktop.json
 google-services-desktop.json.meta
+# Firebase'in google-services.json'dan ürettiği kopyalar (kendiliğinden yeniden oluşur)
+/Assets/Plugins/Android/FirebaseApp.androidlib/
+/Assets/Plugins/Android/FirebaseApp.androidlib.meta
+/Assets/StreamingAssets.meta

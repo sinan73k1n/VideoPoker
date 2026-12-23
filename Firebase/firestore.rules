@@ -1,0 +1,55 @@
+rules_version = '2';
+// VideoPoker siralamasi. Firebase konsolu > Firestore > Rules'a yapistirilir.
+// Alan adlari ve donem bicimi Assets/_SCRIPTS/Siralama ile birlikte degisir.
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    // "siralama" gercek tablo, "siralama_test" yalniz Unity editoru.
+    match /{kok}/{donem}/oyuncular/{uid} {
+
+      function tablo() { return kok in ['siralama', 'siralama_test']; }
+
+      // "H-2026-12-21" -> donemin ilk gunu
+      function ilkGun() {
+        return timestamp.date(int(donem[2:6]), int(donem[7:9]), int(donem[10:12]));
+      }
+      // Donem basladi mi, biteli 7 gunden az mi (cevrimdisi oynayan gec gonderebilir)?
+      function donemGecerli() {
+        return donem.matches('^[HAY]-20[0-9]{2}-[0-9]{2}-[0-9]{2}$')
+          && request.time > ilkGun() - duration.value(1, 'h')
+          && ((donem[0:1] == 'H' && ilkGun().dayOfWeek() == 1 && request.time < ilkGun() + duration.value(14, 'd'))
+           || (donem[0:1] == 'A' && ilkGun().day() == 1 && request.time < ilkGun() + duration.value(38, 'd'))
+           || (donem[0:1] == 'Y' && ilkGun().dayOfYear() == 1 && request.time < ilkGun() + duration.value(373, 'd')));
+      }
+      function veriGecerli() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['ad', 'ulke', 'kazanc', 'bahis', 'guncelleme'])
+          && d.keys().hasAll(['ad', 'ulke', 'kazanc', 'bahis', 'guncelleme'])
+          && d.ad is string && d.ad.matches('^[A-Z]{2,10}#[0-9]{4}$')
+          && d.ulke is string && d.ulke.matches('^[A-Z]{2}$')
+          && d.kazanc is int && d.kazanc >= 0
+          && d.bahis is int && d.bahis >= 0
+          // En iyi el 5 bahse 4000 verir = 800 kat
+          && d.kazanc <= d.bahis * 800 + 4000
+          && d.guncelleme == request.time;
+      }
+      // Saniyede en fazla 5 bahis (max bahisle saniyede bir el); puan geri gitmez.
+      function artisGecerli() {
+        let eski = resource.data;
+        let yeni = request.resource.data;
+        let sure = (request.time - eski.guncelleme).seconds();
+        return yeni.bahis >= eski.bahis && yeni.kazanc >= eski.kazanc
+          && yeni.bahis - eski.bahis <= sure * 5 + 100
+          && yeni.kazanc - eski.kazanc <= (yeni.bahis - eski.bahis) * 800 + 4000;
+      }
+
+      allow read: if tablo() && request.auth != null;
+      allow create: if tablo() && request.auth != null && request.auth.uid == uid
+        && donemGecerli() && veriGecerli()
+        && request.resource.data.bahis <= 1000000;
+      allow update: if tablo() && request.auth != null && request.auth.uid == uid
+        && donemGecerli() && veriGecerli() && artisGecerli();
+      // delete yok; baska her yol kapali
+    }
+  }
+}
