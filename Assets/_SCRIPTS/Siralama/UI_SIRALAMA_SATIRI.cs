@@ -10,7 +10,7 @@ public class UI_SIRALAMA_SATIRI : MonoBehaviour
     [SerializeField] TMP_Text _txtSira, _txtUlke, _txtAd, _txtPuan;
 
     static readonly Color _altin = new Color32(255, 204, 0, 255), _gumus = new Color32(214, 222, 235, 255), _bronz = new Color32(222, 142, 74, 255);
-    static readonly Color _zemin = new Color32(0, 5, 128, 255), _zeminBen = new Color32(170, 10, 24, 255);
+    static readonly Color _zemin = new Color32(0, 5, 100, 255), _zeminBen = new Color32(200, 0, 16, 255);
 
     public void Ata(long sira, SIRALAMA_SATIRI s)
     {

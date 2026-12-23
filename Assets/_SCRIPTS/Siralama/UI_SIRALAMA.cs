@@ -18,7 +18,8 @@ public class UI_SIRALAMA : MonoBehaviour
     [SerializeField] ScrollRect _scroll;
     [SerializeField] TMP_Text   _txtDurum, _txtKalan;
 
-    static readonly Color _seciliZemin = new Color32(255, 204, 0, 255), _zemin = new Color32(0, 5, 128, 255);
+    static readonly Color _seciliZemin = new Color32(255, 204, 0, 255), _zemin = new Color32(0, 5, 100, 255);
+    static readonly Color _seciliYazi  = new Color32(200, 0, 16, 255),  _yazi  = new Color32(252, 255, 0, 255);   // ödeme tablosunun sarısı
     static readonly Dictionary<string, KeyValuePair<float, SIRALAMA_SONUCU>> _onbellek = new Dictionary<string, KeyValuePair<float, SIRALAMA_SONUCU>>();
 
     SIRALAMA_TURU _tur   = SIRALAMA_TURU.Kazanc;
@@ -121,7 +122,7 @@ public class UI_SIRALAMA : MonoBehaviour
     static void Boya(Button b, bool secili)
     {
         b.image.color = secili ? _seciliZemin : _zemin;
-        b.GetComponentInChildren<TMP_Text>(true).color = secili ? Color.black : Color.white;
+        b.GetComponentInChildren<TMP_Text>(true).color = secili ? _seciliYazi : _yazi;
     }
 
     static string Kalan(TimeSpan t) => t.TotalDays >= 1 ? $"{(int)t.TotalDays}D {t.Hours}H LEFT" : $"{t.Hours}H {t.Minutes}M LEFT";
