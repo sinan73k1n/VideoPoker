@@ -111,7 +111,8 @@ public class SiralamaServisiFirebase : ISiralamaServisi
         else if (benimPuanim > 0)
         {
             // Benden yüksek kaç kişi var: sunucu sayar, belgeler inmez (kota dostu).
-            var sayim = await sorgu.WhereGreaterThan(alan, benimPuanim).Count.GetSnapshotAsync(AggregateSource.Server);
+            // Sıralama yönü listeyle aynı: ülke filtresinde aynı bileşik indeksi kullansın.
+            var sayim = await sorgu.WhereGreaterThan(alan, benimPuanim).OrderByDescending(alan).Count.GetSnapshotAsync(AggregateSource.Server);
             sonuc.benimSiram = sayim.Count + 1;
         }
         return sonuc;
