@@ -50,6 +50,12 @@ makes a game testable is part of building it.
 Unity 2022.3 LTS or newer, Android build support
 ```
 
+The Firebase packages (71 MB) are not stored in the repository. Fetch them once **before** opening the project:
+
+```
+bash FirebasePaketleri/indir.sh
+```
+
 Open the folder as a Unity project and let it import. It runs in the editor; the Android build additionally
 needs a signing keystore, which is **not** in this repository — set your own under
 *Project Settings → Player → Publishing Settings*.
