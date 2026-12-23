@@ -10,7 +10,9 @@ public class BasariPlatformuGooglePlay : IBasariPlatformu
     public void Ac(BASARI_TANIM basari)
     {
         if (string.IsNullOrEmpty(basari.androidId)) return;
-        PlayGamesPlatform.Instance.UnlockAchievement(basari.androidId);
+        // Adım sayan başarı son adıma ulaşınca Play'de kendiliğinden açılır; Unlock tek seferlikler içindir.
+        if (basari.PlayArtimli) PlayGamesPlatform.Instance.SetStepsAtLeast(basari.androidId, basari.hedef, null);
+        else                    PlayGamesPlatform.Instance.UnlockAchievement(basari.androidId);
     }
 
     public void IlerlemeBildir(BASARI_TANIM basari, int deger)

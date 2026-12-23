@@ -59,6 +59,12 @@ public class BASARI_YONETICISI : MonoBehaviour
         PlatformaGonder();
     }
 
+    // Oyundan çıkarken/arka plana alırken oturumun ilerlemesini de gönder; yoksa bir sonraki açılışa kalır.
+    void OnApplicationPause(bool duraklatildi)
+    {
+        if (duraklatildi) PlatformaGonder();
+    }
+
     void HandleElBasladi(int bahis)
     {
         KAYIT_BASARI.AddToplamBahis(bahis);

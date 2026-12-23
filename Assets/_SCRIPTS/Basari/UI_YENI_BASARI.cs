@@ -43,7 +43,8 @@ public class UI_YENI_BASARI : MonoBehaviour
         if (_imgIkon != null)
         {
             _imgIkon.sprite = ikon != null ? ikon : _ikonVarsayilan;
-            if (ikon == null) _imgIkon.color = renk;
+            // Kendi ikonu zaten renkli: beyaz = olduğu gibi. Prefabdaki altın renk kalırsa mavi zemin siyaha döner.
+            _imgIkon.color  = ikon != null ? Color.white : renk;
         }
         if (_imgCerceve != null) _imgCerceve.color = renk;
     }

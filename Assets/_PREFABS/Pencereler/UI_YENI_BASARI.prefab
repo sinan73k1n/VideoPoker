@@ -629,7 +629,7 @@ MonoBehaviour:
   _txtAd: {fileID: 6330727038828564628}
   _btnKapat: {fileID: 3458130047726414850}
   _ikonVarsayilan: {fileID: 21300000, guid: 58ea7d83d37a04324b66a81a4ea841b3, type: 3}
-  _sure: 2.5
+  _sure: 4
 --- !u!1 &8689046458514010205
 GameObject:
   m_ObjectHideFlags: 0
