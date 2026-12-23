@@ -85,3 +85,14 @@ AGENTS.md
 
 # Play Console içe aktarma paketi (Video Poker/Play Console Basari Zip Uret) — üretilen çıktı
 /PlayConsole/
+
+# Firebase Unity paketleri (71 MB) — FirebasePaketleri/indir.sh ile iner
+/FirebasePaketleri/*.tgz
+# EDM4U'nun paketlerden ürettiği yerel Android deposu — kendiliğinden yeniden oluşur
+/Assets/GeneratedLocalRepo/
+/Assets/GeneratedLocalRepo.meta
+# Firebase proje ayarı — depo herkese açık
+google-services.json
+google-services.json.meta
+google-services-desktop.json
+google-services-desktop.json.meta
