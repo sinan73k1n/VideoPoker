@@ -1,2 +1,4 @@
 lastUpgrade=20100
 proj.pluginVersion=2.1.0
+proj.AppId=938209595280
+android.SetupDone=true

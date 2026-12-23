@@ -22,7 +22,7 @@ MonoBehaviour:
     kademe: 0
     puan: 5
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQDg
     iosId: 
   - id: el_100
     ad: "HANDS PLAYED \xD7100"
@@ -33,7 +33,7 @@ MonoBehaviour:
     kademe: 1
     puan: 10
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQHA
     iosId: 
   - id: el_1000
     ad: "HANDS PLAYED \xD71K"
@@ -44,7 +44,7 @@ MonoBehaviour:
     kademe: 2
     puan: 25
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQKA
     iosId: 
   - id: el_10000
     ad: "HANDS PLAYED \xD710K"
@@ -55,7 +55,7 @@ MonoBehaviour:
     kademe: 3
     puan: 50
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQBQ
     iosId: 
   - id: job_50
     ad: "JACKS OR BETTER \xD750"
@@ -66,7 +66,7 @@ MonoBehaviour:
     kademe: 0
     puan: 5
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQJw
     iosId: 
   - id: job_500
     ad: "JACKS OR BETTER \xD7500"
@@ -77,7 +77,7 @@ MonoBehaviour:
     kademe: 1
     puan: 10
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQJQ
     iosId: 
   - id: job_5000
     ad: "JACKS OR BETTER \xD75K"
@@ -88,7 +88,7 @@ MonoBehaviour:
     kademe: 2
     puan: 25
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQBg
     iosId: 
   - id: ikiper_25
     ad: "TWO PAIR \xD725"
@@ -99,7 +99,7 @@ MonoBehaviour:
     kademe: 0
     puan: 5
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQLA
     iosId: 
   - id: ikiper_250
     ad: "TWO PAIR \xD7250"
@@ -110,7 +110,7 @@ MonoBehaviour:
     kademe: 1
     puan: 10
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQCA
     iosId: 
   - id: ikiper_2500
     ad: "TWO PAIR \xD72.5K"
@@ -121,7 +121,7 @@ MonoBehaviour:
     kademe: 2
     puan: 25
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQJg
     iosId: 
   - id: uclu_10
     ad: "THREE OF A KIND \xD710"
@@ -132,7 +132,7 @@ MonoBehaviour:
     kademe: 0
     puan: 5
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQIg
     iosId: 
   - id: uclu_100
     ad: "THREE OF A KIND \xD7100"
@@ -143,7 +143,7 @@ MonoBehaviour:
     kademe: 1
     puan: 10
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQEA
     iosId: 
   - id: uclu_1000
     ad: "THREE OF A KIND \xD71K"
@@ -154,7 +154,7 @@ MonoBehaviour:
     kademe: 2
     puan: 25
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQCg
     iosId: 
   - id: kenta_5
     ad: "STRAIGHT \xD75"
@@ -165,7 +165,7 @@ MonoBehaviour:
     kademe: 0
     puan: 5
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQHw
     iosId: 
   - id: kenta_50
     ad: "STRAIGHT \xD750"
@@ -176,7 +176,7 @@ MonoBehaviour:
     kademe: 1
     puan: 10
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQGw
     iosId: 
   - id: kenta_500
     ad: "STRAIGHT \xD7500"
@@ -187,7 +187,7 @@ MonoBehaviour:
     kademe: 2
     puan: 25
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQAg
     iosId: 
   - id: flos_5
     ad: "FLUSH \xD75"
@@ -198,7 +198,7 @@ MonoBehaviour:
     kademe: 0
     puan: 5
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQCw
     iosId: 
   - id: flos_50
     ad: "FLUSH \xD750"
@@ -209,7 +209,7 @@ MonoBehaviour:
     kademe: 1
     puan: 10
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQEw
     iosId: 
   - id: flos_500
     ad: "FLUSH \xD7500"
@@ -220,7 +220,7 @@ MonoBehaviour:
     kademe: 2
     puan: 25
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQIw
     iosId: 
   - id: fulev_5
     ad: "FULL HOUSE \xD75"
@@ -231,7 +231,7 @@ MonoBehaviour:
     kademe: 0
     puan: 5
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQFw
     iosId: 
   - id: fulev_50
     ad: "FULL HOUSE \xD750"
@@ -242,7 +242,7 @@ MonoBehaviour:
     kademe: 1
     puan: 10
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQHQ
     iosId: 
   - id: fulev_500
     ad: "FULL HOUSE \xD7500"
@@ -253,7 +253,7 @@ MonoBehaviour:
     kademe: 2
     puan: 25
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQFg
     iosId: 
   - id: kare_1
     ad: "FOUR OF A KIND \xD71"
@@ -264,7 +264,7 @@ MonoBehaviour:
     kademe: 0
     puan: 10
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQGg
     iosId: 
   - id: kare_10
     ad: "FOUR OF A KIND \xD710"
@@ -275,7 +275,7 @@ MonoBehaviour:
     kademe: 1
     puan: 20
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQBw
     iosId: 
   - id: kare_100
     ad: "FOUR OF A KIND \xD7100"
@@ -286,7 +286,7 @@ MonoBehaviour:
     kademe: 2
     puan: 50
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQGA
     iosId: 
   - id: renkkenta_1
     ad: "STRAIGHT FLUSH \xD71"
@@ -297,7 +297,7 @@ MonoBehaviour:
     kademe: 0
     puan: 20
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQDQ
     iosId: 
   - id: renkkenta_5
     ad: "STRAIGHT FLUSH \xD75"
@@ -308,7 +308,7 @@ MonoBehaviour:
     kademe: 1
     puan: 40
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQJA
     iosId: 
   - id: renkkenta_25
     ad: "STRAIGHT FLUSH \xD725"
@@ -319,7 +319,7 @@ MonoBehaviour:
     kademe: 2
     puan: 100
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQDA
     iosId: 
   - id: royal_1
     ad: "ROYAL FLUSH \xD71"
@@ -330,7 +330,7 @@ MonoBehaviour:
     kademe: 0
     puan: 30
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQEQ
     iosId: 
   - id: royal_3
     ad: "ROYAL FLUSH \xD73"
@@ -341,7 +341,7 @@ MonoBehaviour:
     kademe: 1
     puan: 60
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQAQ
     iosId: 
   - id: royal_10
     ad: "ROYAL FLUSH \xD710"
@@ -352,7 +352,7 @@ MonoBehaviour:
     kademe: 2
     puan: 150
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQGQ
     iosId: 
   - id: kazanc_1000
     ad: "TOTAL WINNINGS \xD71K"
@@ -363,7 +363,7 @@ MonoBehaviour:
     kademe: 0
     puan: 5
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQEg
     iosId: 
   - id: kazanc_10000
     ad: "TOTAL WINNINGS \xD710K"
@@ -374,7 +374,7 @@ MonoBehaviour:
     kademe: 1
     puan: 10
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQKQ
     iosId: 
   - id: kazanc_100000
     ad: "TOTAL WINNINGS \xD7100K"
@@ -385,7 +385,7 @@ MonoBehaviour:
     kademe: 2
     puan: 25
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQCQ
     iosId: 
   - id: kazanc_1000000
     ad: "TOTAL WINNINGS \xD71M"
@@ -396,7 +396,7 @@ MonoBehaviour:
     kademe: 3
     puan: 50
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQFA
     iosId: 
   - id: seri_5
     ad: "HOT STREAK \xD75"
@@ -407,7 +407,7 @@ MonoBehaviour:
     kademe: 0
     puan: 10
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQAw
     iosId: 
   - id: seri_10
     ad: "HOT STREAK \xD710"
@@ -418,7 +418,7 @@ MonoBehaviour:
     kademe: 1
     puan: 20
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQIA
     iosId: 
   - id: gorev_10
     ad: "MISSION REWARDS \xD710"
@@ -429,7 +429,7 @@ MonoBehaviour:
     kademe: 0
     puan: 5
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQHg
     iosId: 
   - id: gorev_100
     ad: "MISSION REWARDS \xD7100"
@@ -440,7 +440,7 @@ MonoBehaviour:
     kademe: 1
     puan: 10
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQFQ
     iosId: 
   - id: kart_1
     ad: "CARD COLLECTOR \xD71"
@@ -451,7 +451,7 @@ MonoBehaviour:
     kademe: 0
     puan: 10
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQDw
     iosId: 
   - id: kart_5
     ad: "CARD COLLECTOR \xD75"
@@ -462,7 +462,7 @@ MonoBehaviour:
     kademe: 1
     puan: 20
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQIQ
     iosId: 
   - id: kart_20
     ad: "CARD COLLECTOR \xD720"
@@ -473,7 +473,7 @@ MonoBehaviour:
     kademe: 2
     puan: 50
     gizli: 0
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQKw
     iosId: 
   - id: ozel_max_royal
     ad: JACKPOT
@@ -484,7 +484,7 @@ MonoBehaviour:
     kademe: 4
     puan: 150
     gizli: 1
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQLQ
     iosId: 
   - id: ozel_hazir_royal
     ad: BORN ROYAL
@@ -495,7 +495,7 @@ MonoBehaviour:
     kademe: 4
     puan: 150
     gizli: 1
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQBA
     iosId: 
   - id: ozel_dort_as
     ad: FOUR ACES
@@ -506,5 +506,5 @@ MonoBehaviour:
     kademe: 4
     puan: 25
     gizli: 1
-    androidId: 
+    androidId: CgkIkJ-ZjacbEAIQKg
     iosId: 
