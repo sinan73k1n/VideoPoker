@@ -12,7 +12,8 @@ public class SIRALAMA_YONETICISI : MonoBehaviour
 
     ISiralamaServisi _servis = new SiralamaServisiYok();
     float _sonGonderim;
-    bool  _gonderiyor;
+    Task  _gonderim;
+    bool  _tekrar;
 
     public ISiralamaServisi Servis => _servis;
 
@@ -60,27 +61,35 @@ public class SIRALAMA_YONETICISI : MonoBehaviour
     }
 
     // Sıralama penceresi de açılırken çağırır: oyuncu son elini tabloda görsün.
-    public async Task Gonder()
+    // Gönderim sürerken çağrılırsa bitince bir tur daha döner: o sırada seçilen ad / oynanan el 5 dk beklemesin.
+    public Task Gonder()
     {
         _sonGonderim = Time.unscaledTime;
-        if (_gonderiyor || Application.internetReachability == NetworkReachability.NotReachable) return;
-        _gonderiyor = true;
-        try
+        if (Application.internetReachability == NetworkReachability.NotReachable) return Task.CompletedTask;
+        if (_gonderim != null && !_gonderim.IsCompleted) { _tekrar = true; return _gonderim; }
+        return _gonderim = GonderIc();
+    }
+
+    async Task GonderIc()
+    {
+        do
         {
+            _tekrar = false;
             foreach (var tur in DONEM.Hepsi)
             {
                 foreach (bool onceki in new[] { true, false })
                 {
                     var s = KAYIT_SIRALAMA.GetBekleyen(tur, onceki, DateTime.UtcNow);
                     if (s == null) continue;
-                    var sonuc = await _servis.Gonder(s.Value, KAYIT_SIRALAMA.GetAd(), Ulke());
+                    string ad = KAYIT_SIRALAMA.GetAd();
+                    var sonuc = await _servis.Gonder(s.Value, ad, Ulke());
                     if (sonuc == GONDERIM_SONUCU.Ulasilamadi) return;
-                    if (sonuc == GONDERIM_SONUCU.Tamam) KAYIT_SIRALAMA.Gonderildi(tur, s.Value);
+                    if (sonuc == GONDERIM_SONUCU.Tamam) KAYIT_SIRALAMA.Gonderildi(tur, s.Value, ad);
                     else if (onceki) KAYIT_SIRALAMA.OncekiniBirak(tur);
                 }
             }
         }
-        finally { _gonderiyor = false; }
+        while (_tekrar);
     }
 
     static string _ulke;

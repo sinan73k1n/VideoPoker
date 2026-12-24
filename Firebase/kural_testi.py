@@ -29,6 +29,25 @@ try:
     T('kotu ad',yaz(t2,u2,H,45,5,ad='<b>kufur</b>'),False); T('kotu ulke',yaz(t2,u2,H,45,5,ulke='turkiye'),False); T('fazladan alan',yaz(t2,u2,H,45,5,ek={'x':{'integerValue':'1'}}),False)
     T('eksi puan',yaz(t2,u2,H,-5,5),False); T('sunucu saati yok',yaz(t2,u2,H,45,5,zaman=False),False); T('ilk kayitta 2 milyon bahis',yaz(t2,u2,H,45,2000000),False); T('baska tablo',yaz(t2,u2,H,45,5,kok='baska'),False)
     T('ikinci oyuncu DE',yaz(t2,u2,H,30,10,ulke='DE'),True)
+    # Takma ad + sikayet + yasakli liste (2026-12-24)
+    for a in ('SINAN73','LUCKY ACE 7','ABC'): T('takma ad '+a,yaz(t2,u2,H,30,10,ad=a,ulke='DE'),True)
+    for a in ('AB','sinan',' SINAN','SINAN ','COKUZUNBIRAD1','A<B>C'): T('bozuk ad ['+a+']',yaz(t2,u2,H,30,10,ad=a,ulke='DE'),False)
+    def sikayet(tk,ben,hedef,ad,durum='bekliyor',kimlik=None,tablo='sikayetler_test',ek=None):
+        f={k:{'stringValue':v} for k,v in dict(hedef=hedef,ad=ad,sikayetci=ben,donem=H,durum=durum).items()}
+        if ek: f.update(ek)
+        w={'update':{'name':f'{D}/{tablo}/{kimlik or hedef+"_"+ben}','fields':f},'updateTransforms':[{'fieldPath':'tarih','setToServerValue':'REQUEST_TIME'}]}
+        return c(F+D+':commit',{'writes':[w]},tk).get('error',{}).get('status','OK')
+    T('sikayet',sikayet(t,u,u2,'ABC'),True); T('ayni sikayet tekrar',sikayet(t,u,u2,'ABC'),False)
+    T('olmayan adi sikayet',sikayet(t,u,u2,'BASKA AD'),False); T('kendini sikayet',sikayet(t,u,u,'ACE#1234'),False)
+    T('baskasi adina sikayet',sikayet(t2,u,u2,'ABC'),False); T('girissiz sikayet',sikayet(None,u,u2,'ABC'),False)
+    T('sikayeti kapali yazma',sikayet(t2,u2,u,'ACE#1234',durum='bitti'),False); T('sikayette fazla alan',sikayet(t2,u2,u,'ACE#1234',ek={'x':{'stringValue':'1'}}),False)
+    T('baska tabloya sikayet',sikayet(t2,u2,u,'ACE#1234',tablo='baska'),False)
+    yaz(t2,u2,H,30,10,ad='YENI AD',ulke='DE'); T('ad degisince yeniden sikayet',sikayet(t,u,u2,'YENI AD'),True)
+    def oku(yol,tk):
+        a=['curl','-s','-g','-m','20']+(['-H','Authorization: Bearer '+tk] if tk else [])+[F+D+'/'+yol]
+        s=json.loads(subprocess.run(a,capture_output=True,text=True).stdout or '{}').get('error',{}).get('status','OK'); return 'OK' if s=='NOT_FOUND' else s
+    T('sikayet okuma',oku(f'sikayetler_test/{u2}_{u}',t),False); T('yasakli liste okuma',oku('siralama_ayar/yasakli',t),True); T('yasakli liste girissiz',oku('siralama_ayar/yasakli',None),False)
+    T('yasakli listeye yazma',c(F+D+':commit',{'writes':[{'update':{'name':D+'/siralama_ayar/yasakli','fields':{'adlar':{'arrayValue':{}}}}}]},t).get('error',{}).get('status','OK'),False)
     r=c(F+D+':commit',{'writes':[{'delete':f'{D}/siralama_test/{H}/oyuncular/{u}'}]},t); T('silme',r.get('error',{}).get('status','OK'),False)
     def sor(alan,ulke=None,tk=t):
         q={'from':[{'collectionId':'oyuncular'}],'orderBy':[{'field':{'fieldPath':alan},'direction':'DESCENDING'}],'limit':20}

@@ -12,7 +12,9 @@ public class UI_SIRALAMA : MonoBehaviour
     const float ONBELLEK_SN   = 120f;   // aynı sekmeye dönünce yeniden okuma yok (günlük okuma kotası)
     const int   GONDERIM_BEKLE_MS = 5000;
 
-    [SerializeField] Button _btnKazanc, _btnBahis, _btnDunya, _btnUlke, _btnHafta, _btnAy, _btnYil, _btnClose;
+    [SerializeField] Button _btnKazanc, _btnBahis, _btnDunya, _btnUlke, _btnHafta, _btnAy, _btnYil, _btnClose, _btnAd;
+    [SerializeField] UI_AD     _adPenceresi;
+    [SerializeField] UI_OYUNCU _oyuncuPenceresi;
     [SerializeField] UI_SIRALAMA_SATIRI _satirPrefab, _benimSatir;
     [SerializeField] Transform  _icerik;
     [SerializeField] ScrollRect _scroll;
@@ -43,6 +45,7 @@ public class UI_SIRALAMA : MonoBehaviour
         _btnAy    .onClick.AddListener(() => Sec(() => _donem = DONEM_TURU.Ay));
         _btnYil   .onClick.AddListener(() => Sec(() => _donem = DONEM_TURU.Yil));
         _btnClose .onClick.AddListener(HandleClose);
+        _btnAd    .onClick.AddListener(HandleAd);
 
         string ulke = SIRALAMA_YONETICISI.Ulke();
         _btnUlke.gameObject.SetActive(ulke != "XX");
@@ -98,7 +101,13 @@ public class UI_SIRALAMA : MonoBehaviour
 
         Durum(sonuc.satirlar.Count == 0 ? "NO SCORES YET" : "");
         for (int i = 0; i < sonuc.satirlar.Count; i++)
-            Instantiate(_satirPrefab, _icerik).Ata(i + 1, sonuc.satirlar[i]);
+        {
+            var s = sonuc.satirlar[i];
+            int sira = i + 1;
+            var satir = Instantiate(_satirPrefab, _icerik);
+            satir.Ata(sira, s);
+            if (!s.ben) satir.SetTikla(() => HandleOyuncu(s, benim.donem, () => { if (satir != null) satir.Ata(sira, s); }));
+        }
         _scroll.verticalNormalizedPosition = 1f;
         BenimSatir(sonuc.benimSiram, puan);
     }
@@ -132,6 +141,24 @@ public class UI_SIRALAMA : MonoBehaviour
     void Temizle()
     {
         foreach (Transform eski in _icerik) Destroy(eski.gameObject);
+    }
+
+    void HandleAd()
+    {
+        TusSesi();
+        Instantiate(_adPenceresi).Degisti = () =>
+        {
+            _onbellek.Clear();
+            if (this != null) Goster(true);
+        };
+    }
+
+    void HandleOyuncu(SIRALAMA_SATIRI s, string donem, Action degisti)
+    {
+        TusSesi();
+        var pencere = Instantiate(_oyuncuPenceresi);
+        pencere.Ata(s, donem);
+        pencere.Degisti = degisti;
     }
 
     void HandleClose()

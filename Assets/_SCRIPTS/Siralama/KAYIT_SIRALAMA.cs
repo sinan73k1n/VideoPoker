@@ -15,6 +15,10 @@ public static class KAYIT_SIRALAMA
     const string ON = "SIRALAMA_";
     const string AD = "SIRALAMA_AD";
     const string ONCEKI = "ONCEKI_";
+    const string AD_DEGISIM = "SIRALAMA_AD_DEGISIM";
+    const string SART = "SIRALAMA_SART";
+    const string ENGELLI = "SIRALAMA_ENGELLI";   // "|kimlik|kimlik|"
+    const string SIKAYET = "SIRALAMA_SIKAYET";   // "|kimlik:AD|"
 
     static readonly string[] _adlar = { "ACE", "KING", "QUEEN", "JACK", "JOKER", "ROYAL", "LUCKY", "SPADE", "HEART", "DIAMOND", "CLUB", "DEALER" };
 
@@ -27,6 +31,62 @@ public static class KAYIT_SIRALAMA
             PlayerPrefs.SetString(AD, ad);
         }
         return ad;
+    }
+
+    public static void SetAd(string ad)
+    {
+        PlayerPrefs.SetString(AD, ad);
+        PlayerPrefs.SetInt(AD_DEGISIM, GetAdDegisim() + 1);
+    }
+
+    // 0 = henüz kendi adını seçmedi (ilk seçim ücretsiz)
+    public static int GetAdDegisim() => PlayerPrefs.GetInt(AD_DEGISIM, 0);
+
+    public static bool GetSartKabul() => PlayerPrefs.GetInt(SART, 0) == 1;
+    public static void SetSartKabul() => PlayerPrefs.SetInt(SART, 1);
+
+    public static bool Engelli(string id) => PlayerPrefs.GetString(ENGELLI, "|").Contains("|" + id + "|");
+
+    public static void SetEngelli(string id, bool engelle)
+    {
+        if (Engelli(id) == engelle) return;
+        string liste = PlayerPrefs.GetString(ENGELLI, "|");
+        PlayerPrefs.SetString(ENGELLI, engelle ? liste + id + "|" : liste.Replace("|" + id + "|", "|"));
+    }
+
+    // Sunucu aynı şikâyeti ikinci kez almaz; oyuncuya "gitmedi" denmesin.
+    public static bool SikayetEdildi(string id, string ad) => PlayerPrefs.GetString(SIKAYET, "|").Contains("|" + id + ":" + ad + "|");
+    public static void SetSikayetEdildi(string id, string ad) => PlayerPrefs.SetString(SIKAYET, PlayerPrefs.GetString(SIKAYET, "|") + id + ":" + ad + "|");
+
+    // Ayarlar'daki "kaydı sil" PlayerPrefs'i boşaltır. Sıralama kalmalı: sunucudaki puan silinmez ve geri gidemez
+    // (yeni puanlar reddedilirdi), ayrıca silmek yeniden ücretsiz ad vermemeli. Dönen işlem silmeden SONRA çağrılır.
+    public static Action Sakla()
+    {
+        Action geri = null;
+        foreach (string a in new[] { AD, ENGELLI, SIKAYET }) SaklaYazi(a, ref geri);
+        foreach (string a in new[] { AD_DEGISIM, SART }) SaklaSayi(a, ref geri);
+        foreach (var tur in DONEM.Hepsi)
+            foreach (string y in new[] { Yuva(tur), Yuva(tur) + ONCEKI })
+            {
+                SaklaYazi(y + "DONEM", ref geri);
+                SaklaYazi(y + "G_AD", ref geri);
+                foreach (string a in new[] { "KAZANC", "BAHIS", "G_KAZANC", "G_BAHIS" }) SaklaSayi(y + a, ref geri);
+            }
+        return geri ?? (() => { });
+    }
+
+    static void SaklaYazi(string a, ref Action geri)
+    {
+        if (!PlayerPrefs.HasKey(a)) return;
+        string v = PlayerPrefs.GetString(a);
+        geri += () => PlayerPrefs.SetString(a, v);
+    }
+
+    static void SaklaSayi(string a, ref Action geri)
+    {
+        if (!PlayerPrefs.HasKey(a)) return;
+        int v = PlayerPrefs.GetInt(a);
+        geri += () => PlayerPrefs.SetInt(a, v);
     }
 
     public static void Ekle(int kazanc, int bahis, DateTime utc)
@@ -51,17 +111,18 @@ public static class KAYIT_SIRALAMA
     {
         DonemiGuncelle(tur, utc);
         string y = Yuva(tur) + (onceki ? ONCEKI : "");
-        return Bekliyor(y) ? Oku(y) : (DONEM_SKORU?)null;
+        return Bekliyor(y) || (!onceki && AdBekliyor(y)) ? Oku(y) : (DONEM_SKORU?)null;
     }
 
     // Gönderilen DEĞER yazılır: gönderim sürerken oynanan el varsa fark kalır, sonraki turda gider.
-    public static void Gonderildi(DONEM_TURU tur, DONEM_SKORU s)
+    public static void Gonderildi(DONEM_TURU tur, DONEM_SKORU s, string ad)
     {
         foreach (string y in new[] { Yuva(tur), Yuva(tur) + ONCEKI })
         {
             if (PlayerPrefs.GetString(y + "DONEM", "") != s.donem) continue;
             PlayerPrefs.SetInt(y + "G_KAZANC", s.kazanc);
             PlayerPrefs.SetInt(y + "G_BAHIS", s.bahis);
+            PlayerPrefs.SetString(y + "G_AD", ad);
         }
     }
 
@@ -84,6 +145,10 @@ public static class KAYIT_SIRALAMA
         return PlayerPrefs.GetInt(y + "KAZANC", 0) != PlayerPrefs.GetInt(y + "G_KAZANC", 0)
             || PlayerPrefs.GetInt(y + "BAHIS", 0)  != PlayerPrefs.GetInt(y + "G_BAHIS", 0);
     }
+
+    // Ad değişti: puan aynı olsa da şimdiki dönemlerin satırı yeni adla yeniden gider.
+    static bool AdBekliyor(string y) =>
+        PlayerPrefs.GetInt(y + "BAHIS", 0) > 0 && PlayerPrefs.GetString(y + "G_AD", "") != GetAd();
 
     static DONEM_SKORU Oku(string y) => new DONEM_SKORU
     {

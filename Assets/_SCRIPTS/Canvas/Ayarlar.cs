@@ -70,7 +70,9 @@ public class Ayarlar : MonoBehaviour
 
         bool temp= KAYIT.GetReklamVar();
         var tempBalans=KAYIT.GetAnaBakiye();
+        var siralamaGeri = KAYIT_SIRALAMA.Sakla();
         PlayerPrefs.DeleteAll();
+        siralamaGeri();
         KAYIT.SetAnaBakiye(tempBalans);
         KAYIT.SetReklamVar(temp);
         yield return new WaitForSeconds(0.5f);
