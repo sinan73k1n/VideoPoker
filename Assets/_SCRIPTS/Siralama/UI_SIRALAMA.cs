@@ -50,6 +50,12 @@ public class UI_SIRALAMA : MonoBehaviour
         string ulke = SIRALAMA_YONETICISI.Ulke();
         _btnUlke.gameObject.SetActive(ulke != "XX");
         Goster(true);
+
+        if (SIRALAMA_YONETICISI.instance != null && KAYIT_SIRALAMA.AdSorulsun())
+        {
+            KAYIT_SIRALAMA.SetAdSoruldu();
+            AdPenceresiAc();
+        }
     }
 
     void Sec(Action degistir)
@@ -146,6 +152,11 @@ public class UI_SIRALAMA : MonoBehaviour
     void HandleAd()
     {
         TusSesi();
+        AdPenceresiAc();
+    }
+
+    void AdPenceresiAc()
+    {
         Instantiate(_adPenceresi).Degisti = () =>
         {
             _onbellek.Clear();

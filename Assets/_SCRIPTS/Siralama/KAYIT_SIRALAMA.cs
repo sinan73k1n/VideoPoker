@@ -16,6 +16,7 @@ public static class KAYIT_SIRALAMA
     const string AD = "SIRALAMA_AD";
     const string ONCEKI = "ONCEKI_";
     const string AD_DEGISIM = "SIRALAMA_AD_DEGISIM";
+    const string AD_SORULDU = "SIRALAMA_AD_SORULDU";
     const string SART = "SIRALAMA_SART";
     const string ENGELLI = "SIRALAMA_ENGELLI";   // "|kimlik|kimlik|"
     const string SIKAYET = "SIRALAMA_SIKAYET";   // "|kimlik:AD|"
@@ -42,6 +43,10 @@ public static class KAYIT_SIRALAMA
     // 0 = henüz kendi adını seçmedi (ilk seçim ücretsiz)
     public static int GetAdDegisim() => PlayerPrefs.GetInt(AD_DEGISIM, 0);
 
+    // Ad penceresi sıralama ilk açıldığında bir kez kendiliğinden açılır; kapatan oyuncuya yeniden sorulmaz.
+    public static bool AdSorulsun() => GetAdDegisim() == 0 && PlayerPrefs.GetInt(AD_SORULDU, 0) == 0;
+    public static void SetAdSoruldu() => PlayerPrefs.SetInt(AD_SORULDU, 1);
+
     public static bool GetSartKabul() => PlayerPrefs.GetInt(SART, 0) == 1;
     public static void SetSartKabul() => PlayerPrefs.SetInt(SART, 1);
 
@@ -64,7 +69,7 @@ public static class KAYIT_SIRALAMA
     {
         Action geri = null;
         foreach (string a in new[] { AD, ENGELLI, SIKAYET }) SaklaYazi(a, ref geri);
-        foreach (string a in new[] { AD_DEGISIM, SART }) SaklaSayi(a, ref geri);
+        foreach (string a in new[] { AD_DEGISIM, AD_SORULDU, SART }) SaklaSayi(a, ref geri);
         foreach (var tur in DONEM.Hepsi)
             foreach (string y in new[] { Yuva(tur), Yuva(tur) + ONCEKI })
             {
